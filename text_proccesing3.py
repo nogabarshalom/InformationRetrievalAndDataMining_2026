@@ -18,11 +18,10 @@ mesh_cache = {}
 
 
 def fetch_mesh_term(term):
-
-    """
-        Queries the NLM MeSH RDF API to retrieve standardized medical synonyms
-        for a given biomedical entity.
-        """
+"""
+    Queries the NLM MeSH RDF API to retrieve standardized medical synonyms
+    for a given biomedical entity.
+"""
     synonyms = set()
     try:
         # Query NLM MeSH RDF API for exact descriptor matches
@@ -46,7 +45,7 @@ def step3_linguistic_and_mesh(docs, field_name):
     """
         Performs text cleaning, lemmatization, biomedical NER, and MeSH synonym expansion
         on a specified document field, then prints lexical frequency metrics.
-        """
+    """
     total_corpus_counts = Counter()
     unique_counts_per_doc = []
 
