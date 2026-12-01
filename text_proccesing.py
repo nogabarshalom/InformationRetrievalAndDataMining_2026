@@ -45,7 +45,7 @@ def analyze_field(docs, field_name):
             None: Outputs the computed corpus statistics (total unique tokens, mean
                 unique tokens per document, top 20 most frequent tokens, and top 20
                 rarest tokens) directly to standard output.
-        """
+    """
     # Track corpus-wide token frequencies and per-document vocabulary sizes
     total_corpus_counts = Counter()
     unique_counts_per_doc = []
