@@ -76,17 +76,22 @@ def analyze_field(docs, field_name):
     least_common_20 = total_corpus_counts.most_common()[:-21:-1]
 
 
-print(f"=== Results for field: {field_name} ===")
+    print(f"=== Results for field: {field_name} ===")
     print(f"(a) Total unique words in corpus: {total_unique_words}")
     print(f"(b) Average unique words per document: {avg_unique_per_doc:.2f}")
     print("Top 20 Most Common Words:")
     df_most = pd.DataFrame(most_common_20, columns=["Word", "Count"])
-    display(df_most)
+    print(df_most.to_string(index=False),"\n")
 
     print("Top 20 Least Common Words:")
     df_least = pd.DataFrame(least_common_20, columns=["Word", "Count"])
-    display(df_least)
-
+    print(df_least.to_string(index=False))
 
 analyze_field(documents, "title")
 analyze_field(documents, "abstract")
+
+
+
+
+
+
