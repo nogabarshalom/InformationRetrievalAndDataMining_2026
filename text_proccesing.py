@@ -19,7 +19,6 @@ from collections import Counter
 import json
 import spacy
 import pandas as pd
-from tabulate import tabulate
 
 
 # Initialize the biomedical scispaCy model; disable heavy linguistic components
@@ -76,19 +75,17 @@ def analyze_field(docs, field_name):
     most_common_20 = total_corpus_counts.most_common(20)
     least_common_20 = total_corpus_counts.most_common()[:-21:-1]
 
-    print(f"=== Results for field: {field_name} ===")
-    print(f"(a) Total unique words in corpus: {total_unique_words}")
-    print(f"(b) Average unique words per document: {avg_unique_per_doc:.2f}\n")
 
+print(f"=== Results for field: {field_name} ===")
+    print(f"(a) Total unique words in corpus: {total_unique_words}")
+    print(f"(b) Average unique words per document: {avg_unique_per_doc:.2f}")
     print("Top 20 Most Common Words:")
     df_most = pd.DataFrame(most_common_20, columns=["Word", "Count"])
-    print(tabulate(df_most, headers="keys", tablefmt="github", showindex=False))
+    display(df_most)
 
-    print("\nTop 20 Least Common Words:")
+    print("Top 20 Least Common Words:")
     df_least = pd.DataFrame(least_common_20, columns=["Word", "Count"])
-    print(tabulate(df_least, headers="keys", tablefmt="github", showindex=False))
-    print("\n" + "=" * 45 + "\n")
-
+    display(df_least)
 
 
 analyze_field(documents, "title")
