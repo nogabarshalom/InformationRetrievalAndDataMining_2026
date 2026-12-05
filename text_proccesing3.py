@@ -18,10 +18,10 @@ mesh_cache = {}
 
 
 def fetch_mesh_term(term):
-"""
+    """
     Queries the NLM MeSH RDF API to retrieve standardized medical synonyms
     for a given biomedical entity.
-"""
+    """
     synonyms = set()
     try:
         # Query NLM MeSH RDF API for exact descriptor matches
@@ -43,8 +43,8 @@ def fetch_mesh_term(term):
 
 def step3_linguistic_and_mesh(docs, field_name):
     """
-        Performs text cleaning, lemmatization, biomedical NER, and MeSH synonym expansion
-        on a specified document field, then prints lexical frequency metrics.
+    Performs text cleaning, lemmatization, biomedical NER, and MeSH synonym expansion
+    on a specified document field, then prints lexical frequency metrics.
     """
     total_corpus_counts = Counter()
     unique_counts_per_doc = []
@@ -63,9 +63,9 @@ def step3_linguistic_and_mesh(docs, field_name):
         for ent in doc_obj.ents:
             ent_lemma = ent.lemma_.lower().strip()
             if (
-                    len(ent_lemma) > 2
-                    and ent_lemma.isalpha()
-                    and ent_lemma not in mesh_cache
+                len(ent_lemma) > 2
+                and ent_lemma.isalpha()
+                and ent_lemma not in mesh_cache
             ):
                 unique_ents_to_query.add(ent_lemma)
 
@@ -73,7 +73,7 @@ def step3_linguistic_and_mesh(docs, field_name):
     if unique_ents_to_query:
         with ThreadPoolExecutor(max_workers=20) as executor:
             for term, syns in executor.map(
-                    fetch_mesh_term, unique_ents_to_query
+                fetch_mesh_term, unique_ents_to_query
             ):
                 mesh_cache[term] = syns
 
@@ -82,11 +82,11 @@ def step3_linguistic_and_mesh(docs, field_name):
         tokens = []
         for token in doc_obj:
             if (
-                    not token.is_stop
-                    and not token.is_punct
-                    and not token.is_space
-                    and not token.like_url
-                    and not token.is_digit
+                not token.is_stop
+                and not token.is_punct
+                and not token.is_space
+                and not token.like_url
+                and not token.is_digit
             ):
                 lemma = token.lemma_.lower().strip()
                 if len(lemma) > 1 and any(c.isalpha() for c in lemma):
@@ -129,6 +129,7 @@ def step3_linguistic_and_mesh(docs, field_name):
     print("-" * 50 + "\n")
 
 
-# Execute Step 3 analysis independently for 'title' and 'abstract'
-step3_linguistic_and_mesh(documents, "title")
-step3_linguistic_and_mesh(documents, "abstract")
+if __name__ == "__main__":
+    # Execute Step 3 analysis independently for "title" and "abstract"
+    step3_linguistic_and_mesh(documents, "title")
+    step3_linguistic_and_mesh(documents, "abstract")
