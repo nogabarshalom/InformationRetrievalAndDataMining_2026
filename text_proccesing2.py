@@ -1,7 +1,11 @@
 from collections import Counter
 import json
 import re
+import warnings
+import pandas as pd
 import spacy
+
+warnings.filterwarnings("ignore", category=FutureWarning)
 
 # Load scispaCy model (disable linguistic/heavy modules for step 2 cleaning only)
 nlp = spacy.load("en_core_sci_sm", disable=["ner", "parser", "lemmatizer"])
@@ -38,7 +42,6 @@ def step2_clean_and_analyze(docs, field_name):
                 and not token.like_url
                 and not token.is_digit
             ):
-
                 # Lowercasing (no stemming/lemmatization yet - reserved for step 3)
                 word = token.text.lower().strip()
 
@@ -62,8 +65,21 @@ def step2_clean_and_analyze(docs, field_name):
     print(f"=== Step 2 (Cleaned) Results for field: {field_name} ===")
     print(f"(a) Total unique words in corpus: {total_unique_words}")
     print(f"(b) Average unique words per document: {avg_unique_per_doc:.2f}")
-    print(f"(c) Top 20 most frequent words: {most_common_20}")
-    print(f"(c) Top 20 rarest words: {least_common_20}\n")
+
+    print("\nTop 20 Most Common Words:")
+    print(
+        pd.DataFrame(most_common_20, columns=["Word", "Count"]).to_string(
+            index=False
+        )
+    )
+
+    print("\nTop 20 Least Common Words:")
+    print(
+        pd.DataFrame(least_common_20, columns=["Word", "Count"]).to_string(
+            index=False
+        )
+    )
+    print("-" * 50 + "\n")
 
 
 # Run step 2 analysis separately for 'title' and 'abstract'
