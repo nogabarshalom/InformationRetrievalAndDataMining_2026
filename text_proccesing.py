@@ -25,7 +25,7 @@ import spacy
 # (NER, parser, lemmatizer) to optimize execution speed for raw tokenization.
 nlp = spacy.load("en_core_sci_sm", disable=["ner", "parser", "lemmatizer"])
 
-# Load documents from file
+# Load raw biomedical documents from the G06 JSONL corpus (skipping blank lines)
 file_path = "G06-20261027/all_docs_6.jsonl"
 with open(file_path, "r", encoding="utf-8") as f:
     documents = [json.loads(line) for line in f if line.strip()]
@@ -70,7 +70,7 @@ def analyze_field(docs, field_name):
         else 0.0
     )
 
-    # (c) Top 20 most frequent and top 20 rarest tokens
+    # (c) Top 20 most frequent tokens and reverse-sliced 20 least frequent (rarest) tokens
     most_common_20 = total_corpus_counts.most_common(20)
     least_common_20 = total_corpus_counts.most_common()[:-21:-1]
 
@@ -78,6 +78,7 @@ def analyze_field(docs, field_name):
     print(f"(a) Total unique words in corpus: {total_unique_words}")
     print(f"(b) Average unique words per document: {avg_unique_per_doc:.2f}\n")
 
+    # Format frequency counters as clean, index-free pandas tables for reporting
     print("Top 20 Most Common Words:")
     df_most = pd.DataFrame(most_common_20, columns=["Word", "Count"])
     print(df_most.to_string(index=False), "\n")
@@ -87,5 +88,6 @@ def analyze_field(docs, field_name):
     print(df_least.to_string(index=False), "\n")
 
 
+# Execute baseline raw tokenization analysis independently for 'title' and 'abstract'
 analyze_field(documents, "title")
 analyze_field(documents, "abstract")

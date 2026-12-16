@@ -112,6 +112,7 @@ def step3_linguistic_and_mesh(docs, field_name, mesh_cache, max_workers=25):
     for doc_obj in processed_docs:
         for ent in doc_obj.ents:
             ent_lemma = ent.lemma_.lower().strip()
+            # Query only pure-alpha entities >2 chars not yet cached to avoid multi-word/symbol noise
             if (
                 len(ent_lemma) > 2
                 and ent_lemma.isalpha()
@@ -143,6 +144,7 @@ def step3_linguistic_and_mesh(docs, field_name, mesh_cache, max_workers=25):
                         f"[{field_name}] MeSH fetched: {completed}/{total_new}",
                         flush=True,
                     )
+                # Checkpoint cache periodically to preserve progress if interrupted
                 if completed % 500 == 0:
                     save_mesh_cache(mesh_cache)
         save_mesh_cache(mesh_cache)
@@ -183,6 +185,7 @@ def step3_linguistic_and_mesh(docs, field_name, mesh_cache, max_workers=25):
         total_corpus_counts.update(tokens)
         unique_counts_per_doc.append(len(unique_tokens))
 
+        # Store pre/post-MeSH counts and raw text for histogram & tail analysis in Step 4
         doc_records.append({
             "doc_id": doc.get("doc_id", idx),
             "unique_before_mesh": len(base_unique),
@@ -202,6 +205,7 @@ def step3_linguistic_and_mesh(docs, field_name, mesh_cache, max_workers=25):
         else 0
     )
     most_common_20 = total_corpus_counts.most_common(20)
+    # Reverse-slice the 20 rarest entries from the ascending tail of most_common()
     least_common_20 = total_corpus_counts.most_common()[:-21:-1]
 
     print(f"\n=== Step 3 (Linguistic + MeSH) Results for field: {field_name} ===")

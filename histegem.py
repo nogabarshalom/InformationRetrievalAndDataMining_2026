@@ -15,14 +15,20 @@ import pandas as pd
 
 STEP3_OUTPUT_FILE = "step3_results.json"
 
+# Print all columns without truncation and widen output width for readable console tables
 pd.set_option("display.max_columns", None)
 pd.set_option("display.width", 220)
 
 
 def plot_histogram_and_tails(df, field_name, tail_n=5):
+    """
+    Plots an exact per-integer unique-word histogram for a given corpus field
+    and prints summary statistics alongside the lowest and highest tail records.
+    """
     output_img = f"histogram_{field_name}_step3.png"
     max_val = int(df["unique_count"].max()) if not df.empty else 0
 
+    # Use integer-aligned bin edges so each bar corresponds to an exact unique-word count n
     plt.figure(figsize=(11, 5))
     plt.hist(
         df["unique_count"],
@@ -48,14 +54,17 @@ def plot_histogram_and_tails(df, field_name, tail_n=5):
     )
 
     sorted_df = df.sort_values(by="unique_count", ascending=True)
+    # Exclude empty (n=0) records when inspecting the lowest tail if empty docs exist
     lowest_df = (
         sorted_df[sorted_df["unique_count"] > 0].head(tail_n)
         if zero_docs > 0
         else sorted_df.head(tail_n)
     )
+    # Reverse the top tail slice so the highest unique-word count appears first
     highest_df = sorted_df.tail(tail_n).iloc[::-1]
 
     def format_table(sub_df):
+        """Formats pre/post-MeSH counts, added MeSH keys, and a raw text snippet."""
         out = pd.DataFrame({
             "Doc ID": sub_df["doc_id"],
             "Unique": sub_df["unique_count"],
@@ -92,6 +101,7 @@ if __name__ == "__main__":
         df_field = pd.DataFrame(saved_results[field])
         plot_histogram_and_tails(df_field, field, tail_n=5)
 
+        # Inspect the distribution of very short/empty abstracts (<= 10 unique words)
         if field == "abstract":
             low_abstract = df_field[df_field["unique_count"] <= 10]
             print(f"Abstract docs with <= 10 unique words: {len(low_abstract)}")
