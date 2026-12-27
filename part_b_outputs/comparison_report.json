@@ -1,6 +1,21 @@
 {
   "k": 10,
+  "requested_k": 10,
   "qrels": "C:\\Users\\MICHAL\\OneDrive - Holon Institute of Technology\\שולחן העבודה\\אחזור וכריית מידע\\פרויקט סיום\\InformationRetrievalAndDataMining_2026\\G06-20261027\\qrel_6.jsonl",
+  "diagnostics": {
+    "n_docs": 2999,
+    "n_queries": 5,
+    "vocab_size": 29097,
+    "empty_docs_count": 0,
+    "zero_vocab_queries": [],
+    "query_oov": {},
+    "qrels_missing_queries": [],
+    "fingerprints": {
+      "corpus": "a189e21042c3f70a44e7ea8ad2db84ee4547862a43babe01c39b5c16c491269d",
+      "queries": "966a0915da2749963e03719ce7343961bf70ab69cd7d0e74370802bc4291f5b5",
+      "bm25_grid_key": "749dcbf35aa53b7174431ae46ab518bb1727c2712bcdf90325d5e702236e2ccf"
+    }
+  },
   "summary": {
     "binary": {
       "evaluated_queries": 5,
